@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
+@RequestMapping("/api/v1/employees")
 @RequiredArgsConstructor
 @Tag(name = "Employee Management", description = "API untuk mengelola data karyawan. 🔒 MEMERLUKAN LOGIN TERLEBIH DAHULU")
 public class EmployeeController {
@@ -29,7 +30,7 @@ public class EmployeeController {
     private final EmployeeService employeeService;
     private final PositionService positionService;
 
-    @GetMapping({"/api/v1/employees", "/api/employees"})
+    @GetMapping
     @Operation(summary = "Get all employees", description = "🔒 Mengambil semua data karyawan dengan pagination. Memerlukan session login yang valid (login dulu di /auth/login)")
     public BaseResponse<Map<String, Object>> getAll(
             @Parameter(description = "Nomor halaman (mulai dari 1)", example = "1")
@@ -59,7 +60,7 @@ public class EmployeeController {
         return BaseResponse.ok("Berhasil mengambil data employees", response);
     }
 
-    @GetMapping({"/api/v1/employees/{id}", "/api/employees/{id}"})
+    @GetMapping("/{id}")
     @Operation(summary = "Get employee by ID", description = "🔒 Mengambil data karyawan berdasarkan ID. Memerlukan session login yang valid")
     public BaseResponse<Map<String, Object>> getById(
             @Parameter(description = "ID Employee", example = "1", required = true)
@@ -75,7 +76,7 @@ public class EmployeeController {
         return BaseResponse.ok("Berhasil mengambil data employee", response);
     }
 
-    @PostMapping({"/api/v1/employees", "/api/employees"})
+    @PostMapping
     @Operation(summary = "Create new employee", description = "🔒 Menambahkan karyawan baru. Memerlukan session login yang valid")
     public BaseResponse<EmployeeDTO> create(
             @Parameter(description = "Data Employee", required = true)
@@ -84,7 +85,7 @@ public class EmployeeController {
         return BaseResponse.ok("Berhasil menambahkan employee", employee);
     }
 
-    @PutMapping({"/api/v1/employees/{id}", "/api/employees/{id}"})
+    @PutMapping("/{id}")
     @Operation(summary = "Update employee", description = "🔒 Mengupdate data karyawan. Memerlukan session login yang valid")
     public BaseResponse<EmployeeDTO> update(
             @Parameter(description = "ID Employee", example = "1", required = true)
@@ -95,7 +96,7 @@ public class EmployeeController {
         return BaseResponse.ok("Berhasil mengupdate data employee", employee);
     }
 
-    @DeleteMapping({"/api/v1/employees/{id}", "/api/employees/{id}"})
+    @DeleteMapping("/{id}")
     @Operation(summary = "Delete employee", description = "🔒 Soft delete karyawan (is_delete = 1). Memerlukan session login yang valid")
     public BaseResponse<Void> delete(
             @Parameter(description = "ID Employee", example = "1", required = true)
